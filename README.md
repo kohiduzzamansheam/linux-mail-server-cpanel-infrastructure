@@ -10,6 +10,8 @@ The project began with a manually configured Ubuntu mail server using Postfix, D
 
 The implementation covers Linux server administration, DNS management, SMTP/IMAP services, email authentication, TLS certificates, hosting control panels, and email client integration.
 
+-All the used IP address & domain is HIDDEN.
+
 ## Project Objectives
 
 - Deploy and administer a Linux-based mail server.

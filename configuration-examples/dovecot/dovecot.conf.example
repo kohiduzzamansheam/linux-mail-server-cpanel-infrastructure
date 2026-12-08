@@ -1,0 +1,20 @@
+
+# ==========================================================
+# Dovecot Main Configuration
+# ==========================================================
+
+protocols = imap lmtp
+
+listen = *
+
+# Authentication
+auth_mechanisms = plain login
+disable_plaintext_auth = yes
+
+# SSL/TLS
+ssl = required
+ssl_cert = </path/to/fullchain.pem
+ssl_key = </path/to/privkey.pem
+
+# Include additional configuration
+!include conf.d/*.conf

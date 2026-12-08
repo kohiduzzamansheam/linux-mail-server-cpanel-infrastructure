@@ -1,0 +1,21 @@
+
+# ==========================================================
+# Postfix Master Configuration
+# ==========================================================
+
+# Standard SMTP service
+smtp      inet  n       -       y       -       -       smtpd
+
+# Submission service for authenticated email clients
+submission inet n       -       y       -       -       smtpd
+  -o syslog_name=postfix/submission
+  -o smtpd_tls_security_level=encrypt
+  -o smtpd_sasl_auth_enable=yes
+  -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
+  -o smtpd_recipient_restrictions=reject_unauth_destination
+
+# Dovecot LMTP delivery
+# The socket is configured in Dovecot's service lmtp section.
+# Postfix uses virtual_transport in main.cf to deliver mail.
+
+# Example: Do not expose unauthenticated relay access.

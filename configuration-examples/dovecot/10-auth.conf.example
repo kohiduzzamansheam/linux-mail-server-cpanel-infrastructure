@@ -1,0 +1,39 @@
+
+# ==========================================================
+# Dovecot Authentication Configuration
+# ==========================================================
+
+disable_plaintext_auth = yes
+
+auth_mechanisms = plain login
+
+# Example authentication using a password file.
+# The password file must contain securely hashed passwords.
+passdb {
+    driver = passwd-file
+    args = scheme=SHA512-CRYPT username_format=%u /etc/dovecot/users
+}
+
+# Static user database for virtual mailboxes
+userdb {
+    driver = static
+    args = uid=5000 gid=5000 home=/var/vmail/%d/%n
+}
+
+# Authentication socket for Postfix SASL
+service auth {
+    unix_listener /var/spool/postfix/private/auth {
+        mode = 0660
+        user = postfix
+        group = postfix
+    }
+}
+
+# LMTP delivery socket for Postfix
+service lmtp {
+    unix_listener /var/spool/postfix/private/dovecot-lmtp {
+        mode = 0600
+        user = postfix
+        group = postfix
+    }
+}

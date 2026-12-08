@@ -1,0 +1,19 @@
+
+# ==========================================================
+# Rspamd DKIM Signing Configuration
+# ==========================================================
+
+enabled = true;
+
+# DKIM selector
+selector = "mail2026";
+
+# Private key path
+path = "/var/lib/rspamd/dkim/$domain.$selector.key";
+
+# Sign authenticated and locally submitted messages
+sign_authenticated = true;
+sign_local = true;
+
+# Do not sign messages from unauthenticated users
+allow_username_mismatch = false;

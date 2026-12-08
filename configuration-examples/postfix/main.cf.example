@@ -1,0 +1,60 @@
+
+# ==========================================================
+# Postfix Main Configuration
+# Example: Virtual Mail Server
+# ==========================================================
+
+# Server identity
+myhostname = mail.example.com
+mydomain = example.com
+myorigin = $mydomain
+
+# Network configuration
+inet_interfaces = all
+inet_protocols = ipv4
+
+# Do not treat virtual mail domains as local UNIX domains
+mydestination = $myhostname, localhost.$mydomain, localhost
+
+# Virtual mailbox configuration
+virtual_mailbox_domains = example.com
+virtual_mailbox_base = /var/vmail
+virtual_mailbox_maps = hash:/etc/postfix/vmailbox
+virtual_uid_maps = static:5000
+virtual_gid_maps = static:5000
+
+# Mailbox format
+virtual_transport = lmtp:unix:private/dovecot-lmtp
+
+# SMTP restrictions
+smtpd_helo_required = yes
+
+smtpd_relay_restrictions =
+    permit_mynetworks,
+    permit_sasl_authenticated,
+    reject_unauth_destination
+
+smtpd_recipient_restrictions =
+    reject_unauth_destination
+
+# Dovecot SASL authentication
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_security_options = noanonymous
+
+# TLS configuration
+smtpd_tls_cert_file = /path/to/fullchain.pem
+smtpd_tls_key_file = /path/to/privkey.pem
+
+smtpd_tls_security_level = may
+smtpd_tls_auth_only = yes
+
+smtp_tls_security_level = may
+smtp_tls_CApath = /etc/ssl/certs
+
+# Mail size limit
+message_size_limit = 52428800
+
+# Basic compatibility
+compatibility_level = 3.6

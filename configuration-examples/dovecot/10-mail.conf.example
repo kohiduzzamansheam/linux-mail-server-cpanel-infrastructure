@@ -1,0 +1,20 @@
+
+# ==========================================================
+# Dovecot Mailbox Configuration
+# ==========================================================
+
+# Maildir mailbox storage
+mail_location = maildir:/var/vmail/%d/%n/Maildir
+
+# Virtual mail user
+mail_uid = 5000
+mail_gid = 5000
+
+# Valid UID range for virtual mail
+first_valid_uid = 5000
+last_valid_uid = 5000
+
+# Mailbox namespaces
+namespace inbox {
+    inbox = yes
+}
